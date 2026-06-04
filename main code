@@ -1,0 +1,63 @@
+from decimal import Decimal
+
+num = int(input("Enter the number of courses: "))
+
+choice = int(input("""\nWould you like to enter your grades in numbers(0 to 4) or in characters(F to A)?
+1) Numbers (0 to 4)
+2) Characters (F to A)\n"""))
+
+
+if choice == 1:
+   sum = 0
+   for n in range(num):
+      
+      invalid = True
+      
+      while invalid:
+         grade = Decimal(input(f"\nEnter your grade for course number {n+1}: "))
+         if grade > 4 or grade < 0:
+            print("Invalid grade. Try again")
+         else:
+            invalid = False
+         
+      sum += grade
+   gpa = sum / num
+   print(f"Your GPA is: {gpa}")
+   
+   
+elif choice == 2:
+   sum = 0
+   
+   for n in range(num):
+      invalid = True
+      while invalid:
+         grade = input(f"\nEnter your grade for course number {n+1}:")
+         if grade == 'A' or grade == 'a':
+            grade = 4
+            invalid = False
+         elif grade == 'B+' or grade == 'b+':
+            grade = 3.5
+            invalid = False
+         elif grade == 'B' or grade == 'b':
+            grade = 3
+            invalid = False
+         elif grade == 'C+' or grade == 'c+':
+            grade = 2.5
+            invalid = False
+         elif grade == 'C' or grade == 'c':
+            grade = 2
+            invalid = False
+         elif grade == 'D+' or grade == 'd+':
+            grade = 1.5
+            invalid = False
+         elif grade == 'D' or grade == 'd':
+            grade = 1
+            invalid = False
+         elif grade == 'F' or grade == 'f':
+            grade == 0
+            invalid = False
+         else:
+            print('Invalid grade.')
+      sum += grade
+   gpa = sum / num
+   print(f"\nYour GPA is: {gpa}")
